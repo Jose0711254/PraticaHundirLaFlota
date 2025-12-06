@@ -1,4 +1,7 @@
 package ejercicioHundirLaFlota;
 
-public class main {
+public class claseMain {
+    static void main() {
+
+    }
 }
