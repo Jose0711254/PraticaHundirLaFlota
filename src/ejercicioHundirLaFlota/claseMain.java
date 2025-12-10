@@ -3,7 +3,7 @@ package ejercicioHundirLaFlota;
 import java.util.Scanner;
 
 public class claseMain {
-        public class Main {
+        public class main{
 
             public static final int FILAS = 10;
             public static final int COLUMNAS = 10;
@@ -23,19 +23,15 @@ public class claseMain {
                 int[] impactosJugador = new int[numBarcos];
                 int[] impactosCPU = new int[numBarcos];
 
-                // TODO: Inicializar impactos
                 for (int i = 0; i < numBarcos; i++) {
                     impactosJugador[i] = 0;
                     impactosCPU[i] = 0;
                 }
 
-                // Colocar barcos
                 System.out.println("Colocando barcos del jugador...");
-                // TODO
                 barcos.colocarBarcosAleatorios(tableroBarcosJugador, tamanosBarcos);
 
                 System.out.println("Colocando barcos de la CPU...");
-                // TODO
                 barcos.colocarBarcosAleatorios(tableroBarcosCPU, tamanosBarcos);
 
                 boolean finPartida = false;
@@ -51,17 +47,14 @@ public class claseMain {
                         System.out.println("Turno del JUGADOR");
 
                         System.out.println("Tu tablero (tus barcos):");
-                        // TODO
                         tablero.mostrarTableroConBarcos(tableroBarcosJugador, tableroDisparosCPU);
 
                         System.out.println("Tus disparos sobre la CPU:");
-                        // TODO
                         tablero.mostrarTableroDisparos(tableroDisparosJugador);
 
-                        // Pedir coordenada
+                        // Aquí se piden coordenadas
                         String coord = sc.nextLine().trim().toUpperCase();
 
-                        // TODO: Validar coordenada
                         int fila = utilidades.convertirFila(coord);
                         int columna = utilidades.convertirColumna(coord);
 
@@ -72,7 +65,6 @@ public class claseMain {
                         } else if (disparos.yaDisparado(tableroDisparosJugador, fila, columna)) {
                             System.out.println("Ya habías disparado ahí. Pierdes el turno.");
                         } else {
-                            // TODO: procesar disparo
                             boolean hundido = disparos.procesarDisparo(
                                     fila,
                                     columna,
@@ -81,10 +73,53 @@ public class claseMain {
                                     impactosCPU,
                                     tamanosBarcos
                             );
+                            if (hundido) {
+                                System.out.println("¡Has hundido un barco enemigo!");
+                            }
+                        }
 
+                        if (barcos.todosHundidos(impactosCPU, tamanosBarcos)) {
+                            System.out.println("¡Has ganado! Hundiste todos los barcos de la CPU.");
+                            finPartida = true;
+                        }
+
+                    } else {
+                        System.out.println("Turno de la CPU");
+
+                        int filaCPU = utilidades.numeroAleatorio(0, FILAS - 1);
+                        int columnaCPU = utilidades.numeroAleatorio(0, COLUMNAS - 1);
+
+                        while (disparos.yaDisparado(tableroDisparosCPU, filaCPU, columnaCPU)) {
+                            filaCPU = utilidades.numeroAleatorio(0, FILAS - 1);
+                            columnaCPU = utilidades.numeroAleatorio(0, COLUMNAS - 1);
+                        }
+
+                        System.out.println("La CPU dispara a (" + filaCPU + ", " + columnaCPU + ")");
+
+                        boolean barcoHundidoJugador = disparos.procesarDisparo(
+                                filaCPU,
+                                columnaCPU,
+                                tableroBarcosJugador,
+                                tableroDisparosCPU,
+                                impactosJugador,
+                                tamanosBarcos
+                        );
+
+                        if (barcoHundidoJugador) {
+                            System.out.println("La CPU te ha hundido un barco...");
+                        }
+
+                        if (barcos.todosHundidos(impactosJugador, tamanosBarcos)) {
+                            System.out.println("Has perdido. La CPU ha hundido todos tus barcos.");
+                            finPartida = true;
                         }
                     }
+
+                    turnoJugador = !turnoJugador;
                 }
+
+                sc.close();
+                System.out.println("Fin de la partida.");
             }
         }
-    }
+}
