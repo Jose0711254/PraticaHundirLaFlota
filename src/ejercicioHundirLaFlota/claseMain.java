@@ -1,10 +1,9 @@
 package ejercicioHundirLaFlota;
 
+import java.sql.SQLOutput;
 import java.util.Scanner;
 
 public class claseMain {
-        public class main{
-
             public static final int FILAS = 10;
             public static final int COLUMNAS = 10;
 
@@ -27,7 +26,10 @@ public class claseMain {
                     impactosJugador[i] = 0;
                     impactosCPU[i] = 0;
                 }
-
+                System.out.println("\nColoque primero la columna (letras) y después las fila (números) \nIMPORTANTE: Sin separación entre línea y columna.");
+                System.out.println("Ejemplo: A4, B6, 7C...");
+                System.out.println("\n---------COMENCEMOS----------");
+                System.out.println("                             ");
                 System.out.println("Colocando barcos del jugador...");
                 barcos.colocarBarcosAleatorios(tableroBarcosJugador, tamanosBarcos);
 
@@ -122,4 +124,3 @@ public class claseMain {
                 System.out.println("Fin de la partida.");
             }
         }
-}
